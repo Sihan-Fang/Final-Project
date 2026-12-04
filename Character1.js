@@ -1,0 +1,62 @@
+function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(240);
+
+  drawCharacter(200, 220);
+}
+
+function drawCharacter(x, y) {
+  // 翅膀
+  fill(255);
+  stroke(104, 153, 252);
+  strokeWeight(2);
+
+  ellipse(x - 80, y - 15, 75, 25);
+  ellipse(x + 80, y - 15, 75, 25);
+
+  ellipse(x - 75, y, 55, 20);
+  ellipse(x + 75, y, 55, 20);
+
+  ellipse(x - 60, y + 10, 45, 15);
+  ellipse(x + 60, y + 10, 45, 15);
+
+  // 天使环
+  noFill();
+  stroke(255, 215, 0);
+  strokeWeight(4);
+  ellipse(x, y - 60, 60, 20);
+
+  // Draw the body
+  stroke(104, 153, 252);
+  strokeWeight(3);
+  fill(109, 200, 230);
+
+  beginShape();
+  // 起点
+  vertex(x - 75, y + 40);
+
+  // 上弧线
+  bezierVertex(x - 75, y - 70, x + 75, y - 70, x + 75, y + 40);
+
+  // 下弧线
+  bezierVertex(x + 75, y + 65, x - 75, y + 65, x - 75, y + 40);
+
+  endShape(CLOSE);
+
+  // 眼睛
+  fill(104, 153, 252);
+  noStroke();
+  ellipse(x - 20, y, 18, 36);
+  ellipse(x + 20, y, 18, 36);
+
+  fill(129, 224, 252);
+  ellipse(x - 20, y, 15, 33);
+  ellipse(x + 20, y, 15, 33);
+
+  fill(255);
+  ellipse(x - 20, y, 12, 30);
+  ellipse(x + 20, y, 12, 30);
+}
