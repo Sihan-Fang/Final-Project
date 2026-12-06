@@ -1,6 +1,10 @@
 let characterX = 200;
 let characterY = 220;
-let moveSpeed = 5;
+let moveSpeed = 15;
+
+let velocityY = -12;
+let gravity = 0.4;
+let jumpPower = -12;
 
 function setup() {
   createCanvas(400, 400);
@@ -8,6 +12,18 @@ function setup() {
 
 function draw() {
   background(240);
+
+  // 重力影响速度
+  velocityY += gravity;
+
+  // 根据速度改变角色位置
+  characterY += velocityY;
+
+  // 碰到地面后停止
+  if (characterY >= 320) {
+    characterY = 320;
+    velocityY = 0;
+  }
 
   drawCharacter(characterX, characterY);
 }
@@ -64,6 +80,7 @@ function drawCharacter(x, y) {
   ellipse(x - 20, y, 12, 30);
   ellipse(x + 20, y, 12, 30);
 }
+
 function keyPressed() {
   if (keyCode === LEFT_ARROW) {
     characterX -= moveSpeed;
@@ -71,5 +88,12 @@ function keyPressed() {
 
   if (keyCode === RIGHT_ARROW) {
     characterX += moveSpeed;
+  }
+  characterX = constrain(characterX, 80, 320);
+
+  if (key === " ") {
+    if (characterY >= 320) {
+      velocityY = jumpPower;
+    }
   }
 }
