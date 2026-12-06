@@ -1,3 +1,7 @@
+let characterX = 200;
+let characterY = 220;
+let moveSpeed = 5;
+
 function setup() {
   createCanvas(400, 400);
 }
@@ -5,7 +9,7 @@ function setup() {
 function draw() {
   background(240);
 
-  drawCharacter(200, 220);
+  drawCharacter(characterX, characterY);
 }
 
 function drawCharacter(x, y) {
@@ -59,4 +63,13 @@ function drawCharacter(x, y) {
   fill(255);
   ellipse(x - 20, y, 12, 30);
   ellipse(x + 20, y, 12, 30);
+}
+function keyPressed() {
+  if (keyCode === LEFT_ARROW) {
+    characterX -= moveSpeed;
+  }
+
+  if (keyCode === RIGHT_ARROW) {
+    characterX += moveSpeed;
+  }
 }
