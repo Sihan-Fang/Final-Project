@@ -1,6 +1,6 @@
 let characterX = 200;
 let characterY = 220;
-let moveSpeed = 15;
+let moveSpeed = 5;
 
 let velocityY = -12;
 let gravity = 0.4;
@@ -13,13 +13,28 @@ function setup() {
 function draw() {
   background(240);
 
+  // 持续左右移动
+  if (keyIsDown(LEFT_ARROW)) {
+    characterX -= moveSpeed;
+  }
+
+  if (keyIsDown(RIGHT_ARROW)) {
+    characterX += moveSpeed;
+  }
+
+  // 限制左右边界
+  characterX = constrain(characterX, 80, 320);
+
+  // 记录角色移动前的位置
+  let previousCharacterY = characterY;
+
   // 重力影响速度
   velocityY += gravity;
 
   // 根据速度改变角色位置
   characterY += velocityY;
 
-  // 碰到地面后停止
+  // 临时地面
   if (characterY >= 320) {
     characterY = 320;
     velocityY = 0;
@@ -79,21 +94,4 @@ function drawCharacter(x, y) {
   fill(255);
   ellipse(x - 20, y, 12, 30);
   ellipse(x + 20, y, 12, 30);
-}
-
-function keyPressed() {
-  if (keyCode === LEFT_ARROW) {
-    characterX -= moveSpeed;
-  }
-
-  if (keyCode === RIGHT_ARROW) {
-    characterX += moveSpeed;
-  }
-  characterX = constrain(characterX, 80, 320);
-
-  if (key === " ") {
-    if (characterY >= 320) {
-      velocityY = jumpPower;
-    }
-  }
 }
