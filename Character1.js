@@ -40,7 +40,11 @@ function draw() {
     velocityY = 0;
   }
 
+  //缩小角色
+  push();
+  scale(0.5);
   drawCharacter(characterX, characterY);
+  pop();
 }
 
 function drawCharacter(x, y) {
