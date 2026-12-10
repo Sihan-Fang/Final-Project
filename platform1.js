@@ -3,7 +3,10 @@ let groundY = 500;
 let playerY = 400;
 
 const branchNumbers = [2, 6];
-
+function draw() {
+    background(185, 242, 214);
+    drawPlatforms();           
+}
 function setup() {
     createCanvas(450, 600);
     platforms = [];
@@ -25,60 +28,56 @@ function setup() {
    }
   }
 
-function draw() {
-    
-    background(185,242,214);
+
 
 function drawRock(x, y, w) {
-
     noStroke();
     fill("#626B70");
     rect(x, y + 3, w, 16, 5);
-        fill("#538348");
-        rect(x, y, w, 6, 3);}
+
+    fill("#538348");
+    rect(x, y, w, 6, 3);}
     
     
 
+    function drawPlatforms() {
     let scrollAmount = 0;
+
     if (playerY < height / 2) {
         scrollAmount = height / 2 - playerY;
         playerY = height / 2;
     }
  
-            
-
-    if (groundY < height) {
-    fill(52, 111, 81);
-    noStroke();
-    rect(0, groundY, 450, 200);
-    groundY += scrollAmount;
-    }
-   
-   
     
 
     for (let rock of platforms) {
-        if (rock == platforms[2]) {
-    if (rock.w > 0) {
-        noStroke();
-        fill(130, 85, 45);
-        rect(rock.x, rock.y, rock.w, 8, 4);
-    }
-} else {
-    drawRock(rock.x, rock.y, rock.w);
-}
         rock.y += scrollAmount;
 
+        // 平台滚出底部后，回到上方
         if (rock.y >= height) {
-            rock.y -= platforms.length *80;
+            rock.y -= platforms.length * 80;
+            rock.w = 80;  // 断掉的树枝到下一轮才重新出现
             rock.x = random(0, width - rock.w);
         }
+
+        if (rock.isBranch) {
+            if (rock.w > 0) {
+                noStroke();
+                fill(130, 85, 45);
+                rect(rock.x, rock.y, rock.w, 8, 4);
+            }
+        } else {
+            drawRock(rock.x, rock.y, rock.w);
+        }
+
         if (rock.speedX) {
             let nextX = rock.x + rock.speedX;
+
             if (nextX < 0 || nextX + rock.w > width) {
                 rock.speedX = -rock.speedX;
             }
+
             rock.x += rock.speedX;
         }
+      }
     }
-}
