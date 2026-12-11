@@ -2,18 +2,25 @@ let platforms = [];
 let groundY = 500;
 let playerY = 400;
 
+//Store the branch indices
 const branchNumbers = [2, 6];
+//for collision detection
 const halfBody = 20;
 
+//Define and export the platform1 class
 export class platform1 {
   constructor() {
     setupPlatforms();
   }
+
+//Define a method that the main program can call to display
   show() {
     drawPlatforms();
   }
 
+//Define a method that takes the player's vertical position as its parameter y
   followPlayer(y) {
+//Save the incoming position so the scrolling distance can be calculated later
     playerY = y;
 
     if (y < height / 2) {
@@ -22,13 +29,13 @@ export class platform1 {
 
     return y;
   }
-
+//Define collision using the player's centre x and the feet's y-coordinates before and after movement.
   checkLanding(x, oldFeet, newFeet) {
     for (let rock of platforms) {
-      // 身体右侧越过平台左边，身体左侧还没离开平台右边
       let overlaps = x + halfBody >= rock.x && x - halfBody <= rock.x + rock.w;
 
-      // 角色正在下落，而且脚底刚好经过平台顶面
+//Check whether the player's feet cross the top of the platform while moving down.
+//Declare the Boolean variable landsOnTop. Its expression continues on the next line.
       let landsOnTop =
         newFeet > oldFeet && oldFeet <= rock.y && newFeet >= rock.y;
 
@@ -51,6 +58,7 @@ function setupPlatforms() {
   playerY = 400;
   groundY = 500;
 
+//Use the array method push() to add the first platform object
   platforms.push({ x: 150, y: 400, w: 80 });
 
   for (let i = 1; i < 9; i++) {
@@ -83,6 +91,7 @@ function drawPlatforms() {
     playerY = height / 2;
   }
 
+//Add the scrolling distance to the ground's y-coordinate
   groundY += scrollAmount;
 
   if (groundY < height) {
@@ -91,23 +100,27 @@ function drawPlatforms() {
     rect(0, groundY, width, height - groundY);
   }
 
+//Loop through the array to update and draw each platform.
   for (let rock of platforms) {
     rock.y += scrollAmount;
 
-    // 平台滚出底部后，回到上方
+//Once the platform's top reaches or passes the bottom of the canvas, move that same platform back up for reuse.
     if (rock.y >= height) {
       rock.y -= platforms.length * 80;
-      rock.w = 80; // 断掉的树枝到下一轮才重新出现
+      rock.w = 80; 
+//Restore the platform width to 80
       rock.x = random(0, width - rock.w);
     }
 
     if (rock.isBranch) {
+//Draw the branch only if its width is greater than 0, so broken branches are skipped.
       if (rock.w > 0) {
         noStroke();
         fill(130, 85, 45);
         rect(rock.x, rock.y, rock.w, 8, 4);
       }
     } else {
+//Call the rock drawing function with the current platform's x, y, and width as arguments.
       drawRock(rock.x, rock.y, rock.w);
     }
 
@@ -118,6 +131,7 @@ function drawPlatforms() {
         rock.speedX = -rock.speedX;
       }
 
+//Update the horizontal position using the resulting speed.
       rock.x += rock.speedX;
     }
   }

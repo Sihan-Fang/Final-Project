@@ -1,7 +1,7 @@
 export class StartButton {
     constructor() {
-        this.x = 150;
-        this.y = 150;
+        this.x = 175;
+        this.y = 275;
         this.w = 100;
         this.h = 50;
     }
@@ -10,7 +10,7 @@ export class StartButton {
     show() {
         noStroke();
         fill(100, 200, 255);
-        rect(this.x, this.y, this.w, this.h);
+        rect(this.x, this.y, this.w, this.h, 12);
 
         fill(50);
         textAlign(CENTER, CENTER);
