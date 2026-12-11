@@ -4,11 +4,10 @@ export class Character {
     this.x = 190;
     this.y = 400 - this.footOffset;
 
-    this.velocityY = -12;
-
     this.moveSpeed = 5;
+    this.velocityY = -15;
     this.gravity = 0.55;
-    this.jumpPower = -12;
+    this.jumpPower = -15;
   }
 
   show(plat) {
