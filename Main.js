@@ -37,9 +37,12 @@ function draw() {
     fill(45, 70, 65);
     textAlign(CENTER, CENTER);
 
-    textSize(36);
-    text("Game Over", width / 2, height / 2 - 25);
+    textSize(30);
+    text("Game Over", width / 2, height / 2 - 45);
 
+    fill(100, 200, 255);
+    rect( width / 2 - 85, height / 2 - 5, 170, 50, 12);
+    fill(300);
     textSize(18);
     text("Click to restart", width / 2, height / 2 + 20);
     return;
@@ -60,7 +63,9 @@ function mousePressed() {
     if (startButton.isClicked(mouseX, mouseY)) {
       restartGame();
     }
-  } else if (gameOver) {
+  } else if (gameOver &&
+    mouseX >= width / 2 - 85 && mouseX <= width / 2 + 85 &&
+    mouseY >= height / 2 - 5 && mouseY <= height / 2 + 45) {
     restartGame();
   }
 }
