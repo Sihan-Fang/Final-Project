@@ -7,7 +7,7 @@ const branchNumbers = [2, 6];
 //for collision detection
 const halfBody = 20;
 
-//Define and export the platform1 class
+//Define the platform1 class
 export class platform1 {
   constructor() {
     setupPlatforms();

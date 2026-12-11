@@ -88,7 +88,7 @@ export class Character {
       this.x + 75,
       this.y - 70,
       this.x + 75,
-      this.y + 40,
+      this.y + 40
     );
 
     // 下弧线
@@ -98,7 +98,7 @@ export class Character {
       this.x - 75,
       this.y + 65,
       this.x - 75,
-      this.y + 40,
+      this.y + 40
     );
 
     endShape(CLOSE);

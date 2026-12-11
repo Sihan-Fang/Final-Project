@@ -1,6 +1,6 @@
-import { Character } from "./Character1.js";
-import { platform1 } from "./platform1.js";
 import { StartButton } from "./button.js";
+import { platform1 } from "./platform1.js";
+import { Character } from "./Character1.js";
 
 let angel;
 let gamePlatform;
