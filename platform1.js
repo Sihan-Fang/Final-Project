@@ -2,15 +2,57 @@ let platforms = [];
 let groundY = 500;
 let playerY = 400;
 
+
 const branchNumbers = [2, 6];
-function draw() {
-    background(185, 242, 214);
-    drawPlatforms();           
+const halfBody = 20;
+
+
+export class platform1 {
+    constructor() {
+        setupPlatforms();
+    }
+    show() {
+        drawPlatforms();
+    }
+        followPlayer(playerY) {
+        playerY = playerY;
+
+        if (playerY < height / 2) {
+            return height / 2;
+        }
+
+        return playerY;
+    }
+
+    checkLanding(x, oldFeet, newFeet) {
+        for (let rock of platforms) {
+            // 身体右侧越过平台左边，身体左侧还没离开平台右边
+            let overlaps = x + halfBody >= rock.x &&
+                           x - halfBody <= rock.x + rock.w;
+
+            // 角色正在下落，而且脚底刚好经过平台顶面
+            let landsOnTop = newFeet > oldFeet &&
+                             oldFeet <= rock.y &&
+                             newFeet >= rock.y;
+
+            if (rock.w > 0 && overlaps && landsOnTop) {
+                if (rock.isBranch) {
+                    rock.w = 0;
+                    return null;
+                }
+
+                return rock.y;
+            }
+        }
+
+        return null;
+    }
 }
-function setup() {
-    createCanvas(450, 600);
+
+function setupPlatforms() {
     platforms = [];
     playerY = 400;
+    groundY = 500;
 
    platforms.push({x: 150, y: 400, w: 80});
   
@@ -48,6 +90,14 @@ function drawRock(x, y, w) {
         playerY = height / 2;
     }
  
+    groundY += scrollAmount
+
+    if (groundY < height){
+        noStroke();
+        fill("#538348");
+        rect(0, groundY, width, height - groundY);
+    }
+
     
 
     for (let rock of platforms) {
