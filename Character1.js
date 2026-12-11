@@ -7,7 +7,7 @@ export class Character {
     this.velocityY = -12;
 
     this.moveSpeed = 5;
-    this.gravity = 0.4;
+    this.gravity = 0.55;
     this.jumpPower = -12;
   }
 
